@@ -92,19 +92,20 @@ Contributions are welcome! Please see the [CONTRIBUTING.md](CONTRIBUTING.md) fil
 
 ## Setup
 
-1. Install Poetry (version 2.1.2):
+1. Create a virtual environment:
 ```bash
-curl -sSL https://install.python-poetry.org | python3 - --version 2.1.2
+uv venv
 ```
 
 2. Install dependencies:
 ```bash
-poetry install --with dev
+uv pip install -e .
+uv pip install ruff mypy pytest pre-commit pytest-asyncio
 ```
 
 3. Install pre-commit hooks:
 ```bash
-poetry run pre-commit install
+uv run pre-commit install
 ```
 
 ## Pre-commit Hooks
@@ -117,12 +118,12 @@ This project uses pre-commit hooks to ensure code quality. The hooks run automat
 
 To run the hooks manually:
 ```bash
-poetry run pre-commit run --all-files
+uv run pre-commit run --all-files
 ```
 
 ## Testing
 
 Run the test suite:
 ```bash
-poetry run pytest
+uv run pytest
 ```

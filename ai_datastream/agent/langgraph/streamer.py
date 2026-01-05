@@ -4,7 +4,7 @@ from typing import Any, AsyncGenerator, Generator, Sequence, Union
 
 from langchain_core.messages import BaseMessage, SystemMessage
 from langchain_core.runnables import RunnableConfig
-from langgraph.graph.graph import CompiledGraph
+from langgraph.pregel import Pregel
 from langgraph.types import Command
 
 from ai_datastream.agent.langgraph.message_parser import LanggraphMessageParser
@@ -27,7 +27,7 @@ class StreamStatus(Enum):
 
 
 class LanggraphStreamer(Streamer, AsyncStreamer):
-    def __init__(self, agent: CompiledGraph, thread_id: Union[str, None] = None):
+    def __init__(self, agent: Pregel, thread_id: Union[str, None] = None):
         self.agent = agent
         self.config = RunnableConfig(
             configurable={"thread_id": thread_id or uuid.uuid4().hex}

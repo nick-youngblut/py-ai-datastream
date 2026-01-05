@@ -33,7 +33,7 @@ python = ">=3.9,<4.0"
 optional = true
 
 [tool.poetry.group.langgraph.dependencies]
-langgraph = ">=0.3.0,<1.0.0"
+langgraph = ">=0.3.0"
 
 [tool.poetry.group.fastapi]
 optional = true
